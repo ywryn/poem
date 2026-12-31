@@ -2,7 +2,7 @@
 
 《落叶缤纷》是任太刚的诗文集，收录《岁月拾零》《落叶飞莹》《随风落叶》三卷，共 497 篇。
 
-[开卷阅读](https://ywryn.github.io/poem/) · [诗集目录](https://ywryn.github.io/poem/#catalog) · [家常饭](https://ywryn.github.io/poem/p/2-317.html)
+[开卷阅读](https://poem.yarrow.ren/) · [诗集目录](https://poem.yarrow.ren/#catalog) · [家常饭](https://poem.yarrow.ren/p/2-317.html)
 
 阅读时可以调节字号、收藏、左右翻篇，也可以生成带二维码的诗笺。收藏、字号和续读记录保存在当前浏览器。
 
