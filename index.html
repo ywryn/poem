@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbf8f0">
+  <meta name="description" content="任太刚诗文散记《落叶缤纷》，收录《岁月拾零》《落叶飞莹》《随风落叶》三卷。清风伴我走天涯，牵手落叶吐芳华。">
+  <title>落叶缤纷 · 任太刚诗集</title>
+  <meta property="og:title" content="落叶缤纷 · 任太刚诗集">
+  <meta property="og:description" content="清风伴我走天涯，牵手落叶吐芳华。">
+  <meta property="og:image" content="https://ywryn.github.io/poem/images/book-2.jpg">
+  <!-- Optional HTTPS endpoint for a verified WeChat account. Leave empty on static hosting. -->
+  <meta name="wechat-signature" content="">
+  <link rel="icon" href="images/landscape.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preload" href="fonts/brush.woff2" as="font" type="font/woff2" crossorigin>
+  <script defer src="data/collection.js"></script>
+  <script defer src="site.js"></script>
+  <script defer src="breeze.js"></script>
+  <script defer src="vendor/qrcode.js"></script>
+  <script defer src="share.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="magnifier" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.8"/><path d="m16.4 16.4 5.1 5.1"/></symbol>
+  <symbol id="bookmark" viewBox="0 0 24 24"><path d="M5 4.5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2V22l-7-4.6L5 22Z"/></symbol>
+  <symbol id="zoom-out" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.5"/><path d="M15.5 15.5 22 22M6.5 10h7"/></symbol>
+  <symbol id="zoom-in" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.5"/><path d="M15.5 15.5 22 22M6.5 10h7M10 6.5v7"/></symbol>
+  <symbol id="send" viewBox="0 0 24 24"><path d="M12 15V2m-5 5 5-5 5 5M6 10H4a1 1 0 0 0-1 1v9q0 2 2 2h14q2 0 2-2v-9a1 1 0 0 0-1-1h-2"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M4 4l16 16M4 20 20 4"/></symbol>
+  <symbol id="arrow" viewBox="0 0 36 16">
+    <path stroke="none" fill="currentColor" d="M0 8Q16 6.5 32 7.5Q26 5 24 1Q30 6 36 8Q29 10 24 15Q26 11 32 8.5Q13 9 0 8Z"/>
+  </symbol>
+  <symbol id="refresh" viewBox="0 0 28 28">
+    <path d="M4 14a10 10 0 0 1 18-6M24 14A10 10 0 0 1 6 20" stroke-width="1.3"/>
+    <path fill="currentColor" stroke="none" d="M24 12Q17 10 17 6Q22 6 24 12M4 16Q11 18 11 22Q6 22 4 16"/>
+  </symbol>
+</svg>
+<header>
+  <div class="bar">
+    <a href="#home" class="brand"><img src="images/landscape.svg" width="46" height="46" alt="">落叶缤纷</a>
+    <nav id="navigation" aria-label="主导航">
+      <a href="#home">首页</a>
+      <a href="#catalog">诗集目录</a>
+      <button data-random>随机一篇</button>
+      <a href="#author">关于作者</a>
+    </nav>
+    <div class="tools">
+      <a href="#search" aria-label="搜索诗文" title="搜索诗文"><svg><use href="#magnifier"/></svg></a>
+      <i></i>
+      <a href="#saved" aria-label="我的收藏" title="我的收藏"><svg><use href="#bookmark"/></svg><span>我的收藏</span></a>
+      <button id="toggle" aria-label="导航菜单" aria-expanded="false" aria-controls="navigation"><svg><use href="#menu"/></svg></button>
+    </div>
+  </div>
+</header>
+<main tabindex="-1">
+  <div id="front">
+    <section class="cover">
+      <div class="scene"></div>
+      <div class="breeze" aria-hidden="true"></div>
+      <div class="inscription">
+        <h1><img src="images/title.webp" alt="落叶缤纷"></h1>
+        <div class="verse">
+          <span>清风伴我走天涯</span>
+          <span>牵手落叶吐芳华</span>
+          <span>我与天地共岁月</span>
+          <span>不负云水润心涯</span>
+        </div>
+        <div class="signature">任太刚<img class="seal" src="images/ren.svg" width="25" height="25" alt="任字印"></div>
+      </div>
+      <a class="open-book" href="#read/opening"><span>开卷阅读</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </section>
+    <section class="shelf wrap">
+      <h2 class="ornament">诗集三卷</h2>
+      <div id="volumes"></div>
+    </section>
+    <section class="choice wrap">
+      <h2 class="ornament">诗文选读</h2>
+      <div id="selections"></div>
+      <button id="swap"><svg><use href="#refresh"/></svg>换一组</button>
+    </section>
+  </div>
+  <div id="page" hidden></div>
+  <noscript>请开启 JavaScript 阅读全书，或<a href="p/opening.html">先读开篇《闲人不闲》</a>。</noscript>
+</main>
+<footer><p>默默地守护那份初始的童真。</p><a href="#home">落叶缤纷 · 任太刚诗文散记</a>
+  <button data-share aria-haspopup="dialog"><svg aria-hidden="true"><use href="#send"/></svg>分享诗集</button>
+</footer>
+<dialog id="share-sheet" aria-labelledby="share-heading">
+  <h2 id="share-heading">分享诗笺</h2>
+  <button id="dismiss" aria-label="关闭分享" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+  <img id="poster" alt="诗笺预览" hidden>
+  <p id="share-hint" role="status"></p>
+  <div class="share-actions">
+    <button id="copy-link">复制链接</button>
+    <a id="download" hidden>保存诗笺</a>
+    <button id="native-share" hidden>分享图片</button>
+  </div>
+  <input id="manual-copy" readonly hidden aria-label="长按复制链接">
+</dialog>
+<div id="notice" role="status"></div>
+</body>
+</html>
