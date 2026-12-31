@@ -28,7 +28,7 @@ const route = () => {
 const label = p => p.section || volumeName(p.volume)+' · '+volumes[p.volume-1].title;
 const readURL = p => '#read/'+p.id;
 const picture = n => `<div aria-hidden="true" class="painting art${n}"></div>`;
-const action = (text, url) => `<a class="action" href="${url}">${text}${icon('arrow')}</a>`;
+const action = (text, url) => `<a class="action" href="${url}">${text}${icon('turn-page')}</a>`;
 
 let timer;
 function notice(message) {
@@ -55,7 +55,7 @@ $('#volumes').innerHTML = volumes.map((v,i) => `
     ${picture(i+1)}
     <div><span class="tag">${volumeName(i+1)}</span>
     <h3>${v.title}</h3>
-    <span class="count">${v.items.length} 篇</span> ${icon('arrow')}</div>
+    <span class="count">${v.items.length} 篇</span> ${icon('turn-page')}</div>
   </a>`).join('');
 
 let picks = ['1/38','2/317','3/5'];
@@ -65,7 +65,7 @@ function selections() {
       <small>${label(p)}</small>
       <h3>${html(p.title)}</h3>
       <p>${html(p.text.slice(0,105))}</p>
-      <span class="action">阅读全文${icon('arrow')}</span>
+      <span class="action">阅读全文${icon('turn-page')}</span>
     </a>`).join('');
 }
 selections();
@@ -170,7 +170,7 @@ function results(kind, v, n, term) {
     <a href="${readURL(p)}" class="entry">
       <small>${p.section || volumeName(p.volume)+' · '+String(p.number).padStart(3,'0')}</small>
       <div>${p.volume===1 && !search ? `<div class="excerpt">${preview(p)}</div>` :
-        `<h3>${highlight(p.title)}</h3><p>${preview(p)}</p>`}</div>${icon('arrow')}
+        `<h3>${highlight(p.title)}</h3><p>${preview(p)}</p>`}</div>${icon('turn-page')}
     </a>`;
   const pages = Array.from({length:total},(_,i)=>i+1).filter(k=>k===1 || k===total || Math.abs(k-at)<=1);
   resultsBox.innerHTML = `
@@ -181,10 +181,12 @@ function results(kind, v, n, term) {
       ${!search && !favorites && !v && at===1 ? row(preface) : ''}
       ${list.slice(start,start+perPage).map(row).join('')}
     </div>
-    ${total>1?`<div class="pagination">
-      ${at>1?`<a href="${href(at-1)}" aria-label="上一页">‹</a>`:''}
-      ${pages.map((k,i) => (k>pages[i-1]+1?'…':'') + `<a href="${href(k)}" ${k===at?'aria-current="page"':''}>${k}</a>`).join('')}
-      ${at<total?`<a href="${href(at+1)}" aria-label="下一页">›</a>`:''}
+    ${total>1?`<div class="pagination" role="navigation" aria-label="分页">
+      ${at>1?`<a class="backward" href="${href(at-1)}">${icon('turn-page')}上一页</a>`:''}
+      <div class="page-numbers">
+        ${pages.map((k,i) => (k>pages[i-1]+1?'…':'') + `<a href="${href(k)}" ${k===at?'aria-current="page"':''}>${k}</a>`).join('')}
+      </div>
+      ${at<total?`<a class="forward" href="${href(at+1)}">下一页${icon('turn-page')}</a>`:''}
     </div>`:''}`;
 }
 
@@ -198,7 +200,7 @@ function reader(p) {
   page.innerHTML = `
     <section class="reader">
       <div class="reading-bar">
-        <a href="${html(origin.href)}">${icon('arrow')}${origin.name}</a>
+        <a class="backward" href="${html(origin.href)}">${icon('turn-page')}${origin.name}</a>
         <button id="smaller" aria-label="减小字号" title="减小字号">${icon('zoom-out')}</button>
         <button id="larger" aria-label="增大字号" title="增大字号">${icon('zoom-in')}</button>
         <button id="save"></button>
@@ -211,9 +213,9 @@ function reader(p) {
         <div class="lines ${prose?'prose':''}">${html(p.text)}</div>
       </article>
       <div class="turn">
-        ${i>0?`<a rel="prev" href="${readURL(all[i-1])}">${icon('arrow')}上一篇</a>`:'<span></span>'}
+        ${i>0?`<a class="backward" rel="prev" href="${readURL(all[i-1])}">${icon('turn-page')}上一篇</a>`:''}
         <button data-random>${icon('refresh')}随机一篇</button>
-        ${i<all.length-1?`<a rel="next" href="${readURL(all[i+1])}">下一篇${icon('arrow')}</a>`:action('回首页','#home')}
+        ${i<all.length-1?`<a rel="next" href="${readURL(all[i+1])}">下一篇${icon('turn-page')}</a>`:''}
       </div>
     </section>`;
   function changeSize(step) {
@@ -278,6 +280,8 @@ function render() {
     }
   }
   document.body.dataset.view = kind;
+  $('.home-link span').textContent = kind === 'home' ? '回到顶部' : '返回首页';
+  $('.home-link use').setAttribute('href',kind === 'home' ? '#turn-page' : '#book-mark');
   $('#front').hidden = kind !== 'home';
   page.hidden = kind === 'home';
   if (page.hidden) page.innerHTML = '';
@@ -305,6 +309,7 @@ document.addEventListener('click', event => {
     location.hash = readURL(choices[Math.floor(Math.random()*choices.length)]);
   }
   if (event.target.closest('a')?.hash===location.hash) {
+    if (event.target.closest('.home-link')) $('main').focus({preventScroll:true});
     if (route()[0] === 'author') {
       about();
       reveal($('.dedication'));
