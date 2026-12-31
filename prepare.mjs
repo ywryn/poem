@@ -17,16 +17,35 @@ mkdirSync(entries, {recursive:true});
 const cname = new URL('./CNAME',import.meta.url);
 const site = process.env.SITE_URL || (existsSync(cname) ? 'https://'+readFileSync(cname,'utf8').trim() : 'https://ywryn.github.io/poem/');
 const base = new URL(site.replace(/\/?$/, '/'));
-assert(base.protocol === 'https:' && !base.search && !base.hash);
+assert(['https:', 'http:'].includes(base.protocol) && !base.search && !base.hash);
 const home = new URL('./index.html',import.meta.url);
 const markup = readFileSync(home,'utf8');
-writeFileSync(home,markup.replace(/(<meta property="og:image" content=")[^"]+/, '$1'+new URL('images/book-2.jpg',base).href));
 const escape = s => s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+function preview(key, title, summary, volume) {
+  const page = escape(new URL(key ? 'p/'+key+'.html' : './',base).href);
+  const image = escape(new URL('images/thumb-'+volume+'.jpg',base).href);
+  const touch = (key ? '../' : '')+'images/touch-'+volume+'.png';
+  return `<meta property="og:type" content="${key ? 'article' : 'website'}">
+<meta property="og:site_name" content="落叶缤纷">
+<meta property="og:url" content="${page}">
+<meta property="og:title" content="${title}">
+<meta property="og:description" content="${summary}">
+<meta property="og:image" content="${image}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="320">
+<meta property="og:image:height" content="320">
+<meta property="og:image:alt" content="《落叶缤纷》水墨封面">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="${image}">
+<link rel="image_src" href="${image}">
+<link rel="apple-touch-icon" sizes="180x180" href="${touch}">`;
+}
+const front = preview('', '落叶缤纷 · 任太刚诗集', '清风伴我走天涯，牵手落叶吐芳华。', 2);
+writeFileSync(home,markup.replace(/<!-- preview:start -->[\s\S]*?<!-- preview:end -->/,
+  ()=>'<!-- preview:start -->\n  '+front.split('\n').join('\n  ')+'\n  <!-- preview:end -->'));
 function entry(key, name, text, volume=2) {
   const title = escape(name + ' · 任太刚《落叶缤纷》');
   const summary = escape([...text.trim().replace(/\s+/g,' ')].slice(0,76).join(''));
-  const asset = 'images/book-'+volume+'.jpg';
-  const image = escape(new URL(asset,base).href);
   const href = '../?poem='+key;
   writeFileSync(new URL(key+'.html',entries),`<!doctype html>
 <html lang="zh-CN"><head>
@@ -34,14 +53,9 @@ function entry(key, name, text, volume=2) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title}</title>
 <meta name="description" content="${summary}">
-<meta property="og:type" content="article">
-<meta property="og:title" content="${title}">
-<meta property="og:description" content="${summary}">
-<meta property="og:image" content="${image}">
-<meta property="og:image:width" content="640">
-<meta property="og:image:height" content="640">
+${preview(key,title,summary,volume)}
 <script>location.replace('${href}')</script>
-</head><body><a href="${href}"><img src="${image}" width="180" alt="落叶缤纷"><h1>${title}</h1></a>
+</head><body><a href="${href}"><img src="../images/thumb-${volume}.jpg" width="320" height="320" alt="落叶缤纷"><h1>${title}</h1></a>
 <p style="white-space:pre-wrap">${escape(text)}</p></body></html>
 `);
 }

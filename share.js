@@ -17,6 +17,32 @@
     return new URL(p?'p/'+p.id.replace('/','-')+'.html':'./',location.href).href;
   }
 
+  function metadata(p) {
+    const title = p ? (p.section && p.id!=='opening' ? p.section : p.title)+' · 任太刚《落叶缤纷》' : '落叶缤纷 · 任太刚诗集';
+    const desc = p ? p.text.trim().replace(/\s+/g,' ').slice(0,76) : '清风伴我走天涯，牵手落叶吐芳华。';
+    const imgUrl = new URL('images/thumb-'+(p?.volume || 2)+'.jpg',location.href).href;
+    return {title,desc,link:linkFor(p),imgUrl};
+  }
+
+  // Browsers can read the active document, while link scanners use the static HTML in p/.
+  function updatePreview() {
+    if (offline) return;
+    const {title,desc,link,imgUrl} = metadata(current);
+    const tags = {title,description:desc,url:link,image:imgUrl,type:current?'article':'website'};
+    for (const [key,value] of Object.entries(tags)) {
+      const tag = $('meta[property="og:'+key+'"]');
+      if (tag) tag.content = value;
+    }
+    const image = $('link[rel="image_src"]');
+    if (image) image.href = imgUrl;
+    const twitter = $('meta[name="twitter:image"]');
+    if (twitter) twitter.content = imgUrl;
+    const icon = $('link[rel="apple-touch-icon"]');
+    if (icon) icon.href = 'images/touch-'+(current?.volume || 2)+'.png';
+  }
+  updatePreview();
+  window.addEventListener('hashchange',updatePreview);
+
   // Only a configured WeChat webview contacts the SDK and the site's signing service.
   async function enableWeChat() {
     const endpoint = new URL(wechatSigner,location.href);
@@ -34,11 +60,7 @@
     });
     const wx = window.wx;
     function update() {
-      const p = current;
-      const title = p ? (p.section && p.id!=='opening' ? p.section : p.title)+' · 任太刚《落叶缤纷》' : '落叶缤纷 · 任太刚诗集';
-      const desc = (p || byID('cover')).text.trim().replace(/\s+/g,' ').slice(0,76);
-      const link = linkFor(p);
-      const imgUrl = new URL('images/book-'+(p?.volume || 2)+'.jpg',location.href).href;
+      const {title,desc,link,imgUrl} = metadata(current);
       wx.updateAppMessageShareData({title,desc,link,imgUrl});
       wx.updateTimelineShareData({title,link,imgUrl});
     }
