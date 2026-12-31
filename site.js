@@ -248,6 +248,10 @@ function menu(show) {
   $('#toggle svg use').setAttribute('href', show?'#close':'#menu');
   $('nav').classList.toggle('expanded',show);
 }
+function focusPage() {
+  const searchInput = $('.field input');
+  (searchInput && !searchInput.value ? searchInput : $('main')).focus({preventScroll:true});
+}
 function render() {
   menu(false);
   if ($('#share-sheet').open) $('#share-sheet').close();
@@ -290,8 +294,7 @@ function render() {
     if (a.hash === '#'+(p?'catalog':kind)) a.setAttribute('aria-current','page');
     else a.removeAttribute('aria-current');
   });
-  const searchInput = $('.field input');
-  (searchInput && !searchInput.value ? searchInput : $('main')).focus({preventScroll:true});
+  if (!document.documentElement.classList.contains('opening')) focusPage();
   const destination = kind === 'home' ? $('#front') : page.firstElementChild;
   if (old) {
     if (p && old === 'read') reveal($('article'));
@@ -341,4 +344,5 @@ page.addEventListener('touchend', e => {
 }, {passive:true});
 
 window.addEventListener('hashchange',render);
+document.addEventListener('bookready',focusPage,{once:true});
 render();

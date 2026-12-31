@@ -25,15 +25,107 @@
   <!-- Optional HTTPS endpoint for a verified WeChat account. Leave empty on static hosting. -->
   <meta name="wechat-signature" content="">
   <link rel="icon" href="images/landscape.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=book">
+  <link rel="preload" href="style.css?v=opening" as="style">
   <link rel="preload" href="fonts/brush.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/wenkai.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    /* Keep the first sheet independent of the book's images, fonts and stylesheet. */
+    html.opening{overflow:hidden;background:#faf7ef}
+    .opening body>:is(header,main,footer){visibility:hidden}
+    #opening{
+      position:fixed;inset:0;z-index:4;place-content:center;justify-items:center;
+      background:#faf7ef;color:#40352a;text-align:center;
+      font:normal clamp(21px,5.6vw,26px)/1.6 "Kaiti SC",KaiTi,"Songti SC",serif;
+      letter-spacing:.22em;transition:opacity .36s ease
+    }
+    #opening:not([hidden]){display:grid}
+    #opening svg{width:min(84vw,380px);height:auto;stroke:none;fill:#403b31;margin-bottom:18px}
+    #opening small{margin:22px 0 5vh;color:#8c402d;font-size:16px;letter-spacing:.2em}
+    #opening small::before,#opening small::after{
+      content:"";display:inline-block;vertical-align:middle;width:44px;height:1px;
+      background:linear-gradient(90deg,transparent,#b69971);margin:0 14px
+    }
+    #opening small::after{transform:scaleX(-1)}
+    @media(prefers-reduced-motion:no-preference){
+      #opening>*{animation:ink-in .4s .12s both}
+      #opening .wake{transform-origin:180px 132px;animation:wake 2.8s ease-out infinite}
+      @keyframes ink-in{from{opacity:0}to{opacity:1}}
+      @keyframes wake{from{transform:scaleX(.45);opacity:.8}to{transform:scaleX(1.6);opacity:0}}
+    }
+  </style>
   <script defer src="data/collection.js"></script>
-  <script defer src="site.js?v=book"></script>
+  <script defer src="site.js?v=opening"></script>
   <script defer src="breeze.js"></script>
   <script defer src="vendor/qrcode.js"></script>
   <script defer src="share.js"></script>
 </head>
 <body>
+<div id="opening" role="status" hidden>
+  <svg viewBox="0 0 360 150" aria-hidden="true">
+    <defs>
+      <linearGradient id="mist" x2="0" y2="1">
+        <stop stop-color="#585b50"/><stop offset="1" stop-color="#585b50" stop-opacity="0"/>
+      </linearGradient>
+      <filter id="wash" x="-5%" y="-15%" width="110%" height="130%">
+        <feTurbulence baseFrequency=".13" numOctaves="3" result="grain"/>
+        <feDisplacementMap in="SourceGraphic" in2="grain" scale="5"/>
+      </filter>
+    </defs>
+    <circle cx="206" cy="52" r="16" fill="#b54128"/>
+    <g fill="url(#mist)" filter="url(#wash)">
+      <path opacity=".34" d="M54 100Q94 88 119 60L126 62 150 41 156 42 172 29 183 49 191 53 199 65 216 71 238 60 244 62 286 100Z"/>
+      <path opacity=".55" d="M4 108Q34 104 62 83L72 84 82 72 90 71 109 49 116 65 121 63 134 79 147 75Q165 91 213 108Z"/>
+      <path opacity=".73" d="M171 114Q213 101 230 87L240 88 263 71 267 74 278 64 287 82 294 83 307 98 352 112Z"/>
+    </g>
+    <path opacity=".45" d="M6 111Q62 109 83 96L90 98 103 91Q120 105 151 109L84 112ZM213 115L252 109 265 103 274 104 282 99 312 111 354 114Z"/>
+    <path opacity=".36" d="M26 117Q58 115 118 117Q68 119 26 117M224 120Q262 118 323 120Z"/>
+    <path d="M99 34q5-2 9 2 3-6 10-6-7 2-9 9-4-5-10-5m23-11q4 0 6 2 2-4 7-4-4 1-7 7z"/>
+    <g class="wake"><path d="M120 131Q175 129 240 131Q183 133 120 131M143 136Q188 134 217 136Z"/></g>
+    <path d="M154 120Q180 126 206 119L198 126Q183 128 162 126ZM169 121Q170 113 174 113H185Q190 113 190 121H188Q186 112 183 120Z"/>
+    <path d="M195 111L192 119H199L197 111ZM191 110L196 107 201 110ZM196 115L214 130 195 116Z"/>
+  </svg>
+  <span>清风伴我走天涯</span>
+  <small>正在开卷</small>
+</div>
+<script>
+  (() => {
+    const sheet = document.getElementById('opening');
+    const root = document.documentElement;
+    root.classList.add('opening');
+    sheet.hidden = false;
+    const start = performance.now();
+    function enter() {
+      if (!root.classList.contains('opening')) return;
+      clearTimeout(limit);
+      root.classList.remove('opening');
+      sheet.style.pointerEvents = 'none';
+      sheet.style.opacity = '0';
+      if (performance.now() - start < 150 || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        sheet.remove();
+      } else {
+        setTimeout(() => sheet.remove(), 400);
+      }
+      document.dispatchEvent(new Event('bookready'));
+    }
+    // Let readers through even if an asset stalls or a script fails.
+    const limit = setTimeout(enter, 10000);
+    const loaded = new Promise(resolve => window.addEventListener('load', resolve, {once:true}));
+    document.addEventListener('DOMContentLoaded', () => {
+      const home = document.body.dataset.view === 'home';
+      const images = [...document.querySelectorAll('.brand img, #page img')];
+      if (home) images.push(...document.querySelectorAll('.inscription img'));
+      for (const name of home ? ['cover','volumes'] : ['bank']) {
+        const img = new Image();
+        img.src = 'images/' + name + '.webp';
+        images.push(img);
+      }
+      const ready = images.map(img => img.decode?.());
+      ready.push(loaded.then(() => document.fonts?.ready));
+      Promise.allSettled(ready).then(enter);
+    }, {once:true});
+  })();
+</script>
+<link rel="stylesheet" href="style.css?v=opening">
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
   <symbol id="magnifier" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.8"/><path d="m16.4 16.4 5.1 5.1"/></symbol>
   <symbol id="bookmark" viewBox="0 0 24 24"><path d="M5 4.5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2V22l-7-4.6L5 22Z"/></symbol>
@@ -84,7 +176,8 @@
       <div class="scene"></div>
       <div class="breeze" aria-hidden="true"></div>
       <div class="inscription">
-        <h1><img src="images/title.webp" alt="落叶缤纷"></h1>
+        <h1><img src="images/title.webp?v=xingkai" width="416" height="1248" alt="落叶缤纷"
+                 onerror="this.parentNode.className='plain-title';this.replaceWith(this.alt)"></h1>
         <div class="verse">
           <span>清风伴我走天涯</span>
           <span>牵手落叶吐芳华</span>
