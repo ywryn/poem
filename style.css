@@ -166,27 +166,15 @@ footer [data-share]{display:flex;align-items:center;gap:8px;margin:16px auto 0;m
 .turn a svg{width:30px;height:30px;transition:translate .4s}
 .turn a:hover svg{translate:4px}
 .turn a[rel=prev]:hover svg{translate:-4px}
-.save{min-width:80px;justify-content:center}
-.save[aria-pressed=true]{color:var(--red)}
-.save[aria-pressed=true] svg{fill:currentColor}
+#save{min-width:80px;justify-content:center}
+#save[aria-pressed=true]{color:var(--red)}
+#save[aria-pressed=true] svg{fill:currentColor}
 article{padding:57px 0 25px;text-align:center}
 .source{letter-spacing:.08em;font-size:16px}
 article h1{margin:13px 0 7px;font:clamp(35px,3.6vw,56px)/1.45 var(--brush);letter-spacing:.08em;text-wrap:balance}
 .credit{font-size:19px;color:var(--soft);letter-spacing:4px}
-.lines{font-family:var(--kai);font-size:var(--reading-size);white-space:pre-wrap;line-height:2.15;margin:43px auto 0;letter-spacing:.055em;text-wrap:pretty;overflow-wrap:anywhere}
+.lines{font-family:var(--kai);white-space:pre-wrap;line-height:2.15;margin:43px auto 0;letter-spacing:.055em;text-wrap:pretty;overflow-wrap:anywhere}
 .prose{max-width:32em;text-align:justify;line-height:2.05;letter-spacing:.035em}
-.notes{max-width:680px;margin:auto;padding-top:30px}
-.notes h1{margin:4px 0;font-size:clamp(34px,3.2vw,48px)}
-.note{margin:24px auto 0;text-align:left}
-.note-bar,.note-bar button{display:flex;align-items:center}
-.note-bar{font-size:17px;gap:16px;color:var(--soft)}
-.note-bar h2{display:flex;align-items:center;gap:16px;flex:1;color:var(--red);font:600 18px/1.5 var(--kai)}
-.note-bar h2::after{content:"";height:1px;background:linear-gradient(to right,#c3a983,var(--faint));flex:1}
-.note-bar button{min-height:44px;gap:6px}
-.note .lines{margin:4px 0 0;line-height:1.9;letter-spacing:.025em}
-.note .brief{text-wrap:balance}
-.note.located h2::before{content:"";width:4px;height:1em;background:var(--red);border-radius:2px;margin-right:-8px}
-.note.located:focus{outline:none}
 article::after{margin-top:48px}
 .turn{justify-content:space-between;border:0;max-width:670px;margin:0 auto 18px;font-size:21px}
 .turn>*{min-height:52px;justify-content:center;white-space:nowrap}
@@ -297,13 +285,8 @@ article::after{margin-top:48px}
   .turn{font-size:18px;gap:4px;margin-bottom:14px}
   .turn a svg{width:26px;height:26px}
   .reading-bar a,.turn button{font-size:15px}
-  .reading-bar .save{min-width:44px}
-  .reading-bar .save span{display:none}
-  .notes{padding-top:18px}
-  .note{margin-top:16px}
-  .note-bar,.note-bar h2{gap:12px}
-  .note-bar .save{min-width:74px}
-  .note-bar button{gap:5px}
+  #save{min-width:44px}
+  #save span{display:none}
   article{padding:38px 0 17px}
   .lines{margin-top:30px;letter-spacing:.02em;line-height:2}
   article::after{margin-top:36px}
