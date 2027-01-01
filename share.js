@@ -120,9 +120,8 @@
 
   async function draw(p, link) {
     // Drawing local file images can make a canvas non-exportable. Keep a text edition for file://.
-    const [painting,seal] = await Promise.all([
+    const [painting] = await Promise.all([
       offline ? null : asset('images/volumes.webp'),
-      offline ? null : asset('images/ren.svg'),
       document.fonts?.load('80px Brush'), document.fonts?.load('48px WenKai')
     ]);
     const canvas = document.createElement('canvas');
@@ -163,8 +162,7 @@
     const heading = (p.volume ? label(p) : p.section) + (cut?'　节选':'');
     write('落叶缤纷　·　'+heading,480,117,32,red);
     write(p.title,480,232,Math.min(94,Math.floor(770/p.title.length)),ink,'Brush');
-    write('任 太 刚',seal?453:480,309,35,gold,'Brush');
-    if (seal) ctx.drawImage(seal,548,285,46,46);
+    write('任 太 刚',480,309,35,gold,'Brush');
     lines.forEach((s,i)=>write(s,480,top+i*gap,short?55:43));
     if (link) {
       drawCode(ctx,link);

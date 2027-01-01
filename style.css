@@ -30,8 +30,7 @@ header{position:relative;z-index:3;border-bottom:1px solid #6f492922;background:
 .brand{gap:11px;font:32px/1 var(--brush);letter-spacing:.1em;white-space:nowrap}
 nav{gap:clamp(25px,3.75vw,70px);height:100%;font:20px/1.45 var(--kai);letter-spacing:.09em}
 nav>*{position:relative;letter-spacing:inherit;line-height:46px}
-nav>*::after{content:"";position:absolute;bottom:-7px;left:50%;width:22px;height:19px;translate:-50% 0;rotate:38deg;background:url(images/maple.svg) center/contain no-repeat;opacity:0;transition:opacity .25s,rotate .45s}
-nav a[aria-current]::after,nav>*:hover::after{opacity:1;rotate:5deg}
+nav a[aria-current]::after{content:"";position:absolute;bottom:2px;left:50%;translate:-50% 0;width:1.65em;height:3px;border-radius:50%;background:currentColor}
 .tools{font-size:18px;gap:18px;letter-spacing:1px}
 .tools a,.tools button{gap:8px;min-height:44px}
 .tools svg{width:22px;height:22px}
@@ -236,7 +235,6 @@ article::after{margin-top:48px}
   nav{display:none;position:absolute;top:100%;left:0;background:#fcf9f1;width:100%;height:auto;padding:16px 0;border-block:1px solid var(--faint);box-shadow:0 12px 18px #3224090a}
   nav.expanded{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;font-size:clamp(16px,4.6vw,18px)}
   nav>*{text-align:center;justify-content:center}
-  nav a[aria-current]::after{display:none}
   .cover{height:520px;background:#fcf1e3}
   .scene::before,.scene::after{display:block;background-size:auto 100%}
   .scene::before{height:53%;background-position:18% top;mask-image:radial-gradient(ellipse 72% 80% at 0 0,#000 32%,transparent 94%)}
