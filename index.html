@@ -25,7 +25,7 @@
   <!-- Optional HTTPS endpoint for a verified WeChat account. Leave empty on static hosting. -->
   <meta name="wechat-signature" content="">
   <link rel="icon" href="images/landscape.svg" type="image/svg+xml">
-  <link rel="preload" href="style.css?v=inkline" as="style">
+  <link rel="preload" href="style.css?v=author" as="style">
   <link rel="preload" href="fonts/brush.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/wenkai.woff2" as="font" type="font/woff2" crossorigin>
   <style>
@@ -125,7 +125,7 @@
     }, {once:true});
   })();
 </script>
-<link rel="stylesheet" href="style.css?v=inkline">
+<link rel="stylesheet" href="style.css?v=author">
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
   <symbol id="magnifier" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.8"/><path d="m16.4 16.4 5.1 5.1"/></symbol>
   <symbol id="bookmark" viewBox="0 0 24 24"><path d="M5 4.5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2V22l-7-4.6L5 22Z"/></symbol>
@@ -186,7 +186,10 @@
         </div>
         <div class="signature">任太刚</div>
       </div>
-      <a class="open-book" href="#read/opening"><span>开卷阅读</span><svg aria-hidden="true"><use href="#turn-page"/></svg></a>
+      <div class="cover-actions">
+        <a class="open-book" href="#read/opening"><span>开卷阅读</span><svg aria-hidden="true"><use href="#turn-page"/></svg></a>
+        <a class="about-link" href="#author">关于作者</a>
+      </div>
     </section>
     <section class="shelf wrap">
       <h2 class="ornament">诗集三卷</h2>
