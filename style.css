@@ -244,12 +244,14 @@ article::after{margin-top:48px}
   nav>*{text-align:center;justify-content:center}
   .cover{height:520px;background:#fcf1e3}
   .scene::before,.scene::after{display:block;background-size:auto 100%}
-  .scene::before{height:53%;background-position:18% top;mask-image:radial-gradient(ellipse 72% 80% at 0 0,#000 32%,transparent 94%)}
-  .scene::after{height:57%;top:auto;background-position:85% bottom;mask-image:radial-gradient(ellipse 80% 100% at 100% 100%,#000 29%,transparent 98%)}
-  .inscription{height:54%;margin-bottom:52px;gap:24px}
+  .scene::before{height:53%;background-position:29% top;mask-image:radial-gradient(ellipse 72% 80% at 0 0,#000 32%,transparent 94%)}
+  .scene::after{height:57%;top:auto;background-position:69% bottom;mask-image:radial-gradient(ellipse 80% 100% at 100% 100%,#000 29%,transparent 98%)}
+  .inscription{height:54%;margin-bottom:15px;gap:24px}
   .verse{font-size:18px;gap:10px}
   .signature{font-size:19px}
-  .cover-actions{position:relative;bottom:28px}
+  .cover-actions{position:relative;flex-direction:column;gap:12px}
+  .open-book{width:204px;height:62px;font-size:22px}
+  .about-link{width:182px;min-height:52px;font-size:21px}
   .ornament{font-size:30px;gap:clamp(8px,3.6vw,14px);white-space:nowrap}
   .ornament::before,.ornament::after{width:min(16vw,62px)}
   #volumes,#selections{grid-template-columns:1fr;margin-top:22px;gap:16px}
@@ -307,9 +309,9 @@ article::after{margin-top:48px}
 }
 @media(max-width:480px){
   .cover{height:clamp(465px,125vw,540px)}
-  .scene::before{height:47%;background-position:21% top}
-  .scene::after{height:48%;background-position:69% bottom}
-  .inscription{height:53%;gap:5vw;margin-bottom:62px}
+  .scene::before{height:47%;background-position:32% top}
+  .scene::after{height:48%;background-position:56% bottom}
+  .inscription{height:53%;gap:5vw}
   .verse{font-size:clamp(17px,4.7vw,20px);gap:1.9vw}
   .signature{font-size:18px}
 }
