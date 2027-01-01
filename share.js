@@ -226,7 +226,8 @@
     }
   }
   document.addEventListener('click',e=>{
-    if (e.target.closest('[data-share]')) present(current);
+    const button = e.target.closest('[data-share]');
+    if (button) present(byID(button.dataset.share) || current);
   });
   $('#dismiss').onclick = ()=>sheet.close();
   sheet.onclose = ()=>{

@@ -17,6 +17,25 @@ const all = [
   {id:'back', title:'落叶缤纷', text:collection.meta.backCover, section:'封底寄语'}
 ];
 const byID = id => all.find(p => p.id === id);
+// Preserve the original IDs. Line breaks also take up room on a phone.
+function groupNotes(notes) {
+  const groups = [];
+  let group = [], length = 0;
+  notes.forEach((p,i) => {
+    group.push(p);
+    length += p.text.replace(/\s/g,'').length + 6 * (p.text.split('\n').length - 1);
+    const remaining = notes.length - i - 1;
+    // Keep the last note with its neighbours rather than leaving it alone.
+    if (!remaining || (remaining > 1 && group.length >= 2 && (length >= 95 || group.length >= 5))) {
+      groups.push(group);
+      group = [];
+      length = 0;
+    }
+  });
+  return groups;
+}
+const notePages = groupNotes(works.filter(p => p.volume === 1));
+const notesFor = p => p?.volume === 1 ? notePages.find(group => group.includes(p)) : null;
 const page = $('#page');
 const wechatSigner = /MicroMessenger/i.test(navigator.userAgent) && $('meta[name="wechat-signature"]').content;
 const perPage = 18;
@@ -190,10 +209,35 @@ function results(kind, v, n, term) {
     </div>`:''}`;
 }
 
+function poemActions(p) {
+  return `<button class="save" data-save="${p.id}">${icon('bookmark')}<span></span></button>
+    <button data-share="${p.id}" aria-haspopup="dialog">${icon('send')}分享</button>`;
+}
+
+function notePage(notes, target) {
+  return `<article class="notes">
+    <div class="source">卷一　·　第 ${notePages.indexOf(notes)+1} / ${notePages.length} 页</div>
+    <h1>${volumes[0].title}</h1>
+    <div class="credit">任太刚</div>
+    ${notes.map(p => `
+      <section class="note${p===target && p!==notes[0]?' located':''}" tabindex="-1" aria-labelledby="note-${p.number}">
+        <div class="note-bar">
+          <h2 id="note-${p.number}">第 ${p.number} 则</h2>
+          ${poemActions(p)}
+        </div>
+        <div class="lines${p.text.length<=22?' brief':''}">${html(p.text)}</div>
+      </section>`).join('')}
+  </article>`;
+}
+
 function reader(p) {
   current = last = p;
   save('last', p.id);
-  const i = all.indexOf(p);
+  const notes = notesFor(p);
+  const first = notes ? notes[0] : p;
+  const i = all.indexOf(first);
+  const prev = notesFor(all[i-1])?.[0] || all[i-1];
+  const next = all[i + (notes?.length || 1)];
   const index = catalogURL(p.volume || 0, Math.ceil((p.number || 1)/perPage));
   const prose = p.volume===3 || p.text.split('\n').some(s => s.length>22);
   const origin = previousList || {href:index, name:'诗集目录'};
@@ -203,44 +247,47 @@ function reader(p) {
         <a class="backward" href="${html(origin.href)}">${icon('turn-page')}${origin.name}</a>
         <button id="smaller" aria-label="减小字号" title="减小字号">${icon('zoom-out')}</button>
         <button id="larger" aria-label="增大字号" title="增大字号">${icon('zoom-in')}</button>
-        <button id="save"></button>
-        <button data-share aria-haspopup="dialog">${icon('send')}分享</button>
+        ${notes ? '' : poemActions(p)}
       </div>
+      ${notes ? notePage(notes,p) : `
       <article>
         <a class="source" href="${index}">${label(p)}${p.volume ? '　'+p.number+' / '+volumes[p.volume-1].items.length : ''}</a>
         <h1>${html(p.title)}</h1>
         <div class="credit">任太刚</div>
         <div class="lines ${prose?'prose':''}">${html(p.text)}</div>
-      </article>
+      </article>`}
       <div class="turn">
-        ${i>0?`<a class="backward" rel="prev" href="${readURL(all[i-1])}">${icon('turn-page')}上一篇</a>`:''}
+        ${prev?`<a class="backward" rel="prev" href="${readURL(prev)}">${icon('turn-page')}${notes?'上一页':'上一篇'}</a>`:''}
         <button data-random>${icon('refresh')}随机一篇</button>
-        ${i<all.length-1?`<a rel="next" href="${readURL(all[i+1])}">下一篇${icon('turn-page')}</a>`:''}
+        ${next?`<a rel="next" href="${readURL(next)}">${notes?'下一页':'下一篇'}${icon('turn-page')}</a>`:''}
       </div>
     </section>`;
   function changeSize(step) {
     size = Math.max(16, Math.min(34, size+step));
-    $('.lines').style.fontSize = size+'px';
+    $('.reader').style.setProperty('--reading-size', size+'px');
     $('#smaller').disabled = size===16;
     $('#larger').disabled = size===34;
     if (step) save('size',size);
   }
-  function updateSave() {
-    const on = saved.has(p.id);
-    $('#save').setAttribute('aria-pressed',String(on));
-    $('#save').setAttribute('aria-label',on?'取消收藏':'收藏');
-    $('#save').innerHTML = icon('bookmark') + '<span>'+(on?'已收藏':'收藏')+'</span>';
-  }
-  $('#save').onclick = () => {
-    if (saved.has(p.id)) saved.delete(p.id);
-    else saved.add(p.id);
+  page.querySelectorAll('[data-save]').forEach(button => {
+    const id = button.dataset.save;
+    function updateSave() {
+      const on = saved.has(id);
+      button.setAttribute('aria-pressed',String(on));
+      button.setAttribute('aria-label',on?'取消收藏':'收藏');
+      button.querySelector('span').textContent = on?'已收藏':'收藏';
+    }
+    button.onclick = () => {
+      if (saved.has(id)) saved.delete(id);
+      else saved.add(id);
+      updateSave();
+      save('saved',[...saved]);
+    };
     updateSave();
-    save('saved',[...saved]);
-  };
+  });
   $('#smaller').onclick = () => changeSize(-2);
   $('#larger').onclick = () => changeSize(2);
   changeSize(0);
-  updateSave();
 }
 
 function menu(show) {
@@ -249,8 +296,10 @@ function menu(show) {
   $('nav').classList.toggle('expanded',show);
 }
 function focusPage() {
+  const target = $('.note.located');
   const searchInput = $('.field input');
-  (searchInput && !searchInput.value ? searchInput : $('main')).focus({preventScroll:true});
+  (target || (searchInput && !searchInput.value ? searchInput : $('main'))).focus({preventScroll:true});
+  if (target) target.scrollIntoView({block:target.offsetHeight > innerHeight ? 'start' : 'center'});
 }
 function render() {
   menu(false);
@@ -294,6 +343,7 @@ function render() {
     if (a.hash === '#'+(p?'catalog':kind)) a.setAttribute('aria-current','page');
     else a.removeAttribute('aria-current');
   });
+  window.scrollTo(0,0);
   if (!document.documentElement.classList.contains('opening')) focusPage();
   const destination = kind === 'home' ? $('#front') : page.firstElementChild;
   if (old) {
@@ -301,14 +351,14 @@ function render() {
     else if (old === kind && $('#matches')) reveal($('#matches'));
     else reveal(destination);
   }
-  window.scrollTo(0,0);
 }
 
 document.addEventListener('click', event => {
   if (event.target.closest('#toggle')) return menu(!$('nav').classList.contains('expanded'));
   menu(false);
   if (event.target.closest('[data-random]')) {
-    const choices = works.filter(p => p!==current);
+    const visible = notesFor(current) || [current];
+    const choices = works.filter(p => !visible.includes(p));
     location.hash = readURL(choices[Math.floor(Math.random()*choices.length)]);
   }
   if (event.target.closest('a')?.hash===location.hash) {
